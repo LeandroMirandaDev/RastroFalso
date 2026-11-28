@@ -1,5 +1,7 @@
 # Rastro Falso
 
+Triagem automática de golpes de falso rastreamento de encomendas, com duas saídas: uma resposta simples para quem recebeu a mensagem e um relatório técnico para o analista de SOC.
+
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
   <img src="https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white" alt="FastAPI">
@@ -13,8 +15,6 @@
   <img src="https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white" alt="scikit-learn">
   <img src="https://img.shields.io/badge/licença-MIT-green" alt="Licença MIT">
 </p>
-
-Triagem automática de golpes de falso rastreamento de encomendas, com duas saídas: uma resposta simples para quem recebeu a mensagem e um relatório técnico para o analista de SOC.
 
 > Projeto pessoal de estudo. Não é um serviço oficial dos Correios. Os domínios dos dados de exemplo são fictícios.
 
