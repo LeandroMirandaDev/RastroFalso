@@ -1,0 +1,242 @@
+{
+  "name": "Rastro Falso - triagem via Telegram",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "id": "a1",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "rastro-falso-bot",
+      "credentials": {
+        "telegramApi": {
+          "id": "COLOQUE_O_ID_DA_CREDENCIAL",
+          "name": "Bot Rastro Falso"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a2",
+      "name": "Tem texto?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/api/analisar",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ mensagem: $json.message.text, canal: 'telegram' }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "a3",
+      "name": "Analisar na API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ { golpe: '🚨 Golpe', suspeito: '⚠️ Suspeito', sem_indicios: '✅ Sem indícios de golpe' }[$json.veredito] }}\n\n{{ $json.resposta_cidadao }}\n\nRisco: {{ $json.pontuacao }}/100",
+        "additionalFields": {
+          "reply_to_message_id": "={{ $('Telegram Trigger').item.json.message.message_id }}"
+        }
+      },
+      "id": "a4",
+      "name": "Responder ao cidadão",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        700,
+        100
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "COLOQUE_O_ID_DA_CREDENCIAL",
+          "name": "Bot Rastro Falso"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c2",
+              "leftValue": "={{ $json.alertar_analista }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a5",
+      "name": "Gravidade alta ou crítica?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "COLOQUE_O_CHAT_ID_DO_GRUPO_DO_SOC",
+        "text": "=🔔 Alerta SOC · denúncia nº {{ $json.id }}\nGravidade: {{ $json.gravidade }} · Risco {{ $json.pontuacao }}/100\nCampanha: {{ $json.campanha ? $json.campanha.rotulo : 'nova' }}\n\n{{ $json.resumo_analista }}\n\nIOCs:\n{{ $json.indicadores.map(i => '• ' + i.tipo + ': ' + i.valor).join('\\n') }}",
+        "additionalFields": {}
+      },
+      "id": "a6",
+      "name": "Alertar o SOC",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        940,
+        280
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "COLOQUE_O_ID_DA_CREDENCIAL",
+          "name": "Bot Rastro Falso"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "Envie a mensagem suspeita como texto (copie e cole). Prints de tela ainda não são analisados.",
+        "additionalFields": {}
+      },
+      "id": "a7",
+      "name": "Pedir texto",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        460,
+        420
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "COLOQUE_O_ID_DA_CREDENCIAL",
+          "name": "Bot Rastro Falso"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Tem texto?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tem texto?": {
+      "main": [
+        [
+          {
+            "node": "Analisar na API",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pedir texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analisar na API": {
+      "main": [
+        [
+          {
+            "node": "Responder ao cidadão",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Gravidade alta ou crítica?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gravidade alta ou crítica?": {
+      "main": [
+        [
+          {
+            "node": "Alertar o SOC",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
