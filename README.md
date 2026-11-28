@@ -1,5 +1,19 @@
 # Rastro Falso
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black" alt="React 18">
+  <img src="https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white" alt="Vite 6">
+  <img src="https://img.shields.io/badge/Chart.js-4-FF6384?logo=chartdotjs&logoColor=white" alt="Chart.js">
+  <img src="https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white" alt="SQLite">
+  <img src="https://img.shields.io/badge/n8n-EA4B71?logo=n8n&logoColor=white" alt="n8n">
+  <img src="https://img.shields.io/badge/Telegram_Bot-26A5E4?logo=telegram&logoColor=white" alt="Telegram Bot">
+  <img src="https://img.shields.io/badge/Claude-Anthropic-D97757?logo=anthropic&logoColor=white" alt="Claude">
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white" alt="scikit-learn">
+  <img src="https://img.shields.io/badge/licença-MIT-green" alt="Licença MIT">
+</p>
+
 Triagem automática de golpes de falso rastreamento de encomendas, com duas saídas: uma resposta simples para quem recebeu a mensagem e um relatório técnico para o analista de SOC.
 
 > Projeto pessoal de estudo. Não é um serviço oficial dos Correios. Os domínios dos dados de exemplo são fictícios.
@@ -143,3 +157,11 @@ pytest
 - Trocar o TF-IDF por embeddings densos no RAG.
 - Enviar os indicadores direto para um SIEM, como o Wazuh.
 - Substituir a base de conhecimento por textos oficiais, com fonte e data de cada trecho.
+
+## Autor
+
+**Leandro Alves Miranda**  
+Desenvolvedor em formação com foco em IA, automação e segurança.
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Leandro_Alves_Miranda-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/leandro-alves-miranda-5a4101367)
+[![GitHub](https://img.shields.io/badge/GitHub-LeandroMirandaDev-181717?logo=github&logoColor=white)](https://github.com/LeandroMirandaDev)
